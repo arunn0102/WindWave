@@ -15,7 +15,7 @@ export default function Footer() {
           {/* Logo & Description */}
           <div className="space-y-4">
             <div className="flex items-center space-x-3">
-              <div className="relative w-16 h-12 rounded-lg overflow-hidden shadow-md border border-blue-500/30">
+              <div className="relative w-12 h-12 rounded-full overflow-hidden shadow-md border border-blue-500/30">
                 <Image src="/logo.png" alt="Windwave Logo" fill className="object-cover" />
               </div>
               <span className="text-xl font-bold text-blue-500">Windwave Innovations</span>

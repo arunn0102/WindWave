@@ -27,17 +27,17 @@ export default function ProductDetailPage() {
   }
 
   return (
-    <div className="bg-gray-50 min-h-screen px-4 md:px-10 py-12">
+    <div className="bg-slate-900 min-h-screen px-4 md:px-12 py-12 text-white">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
-        className="max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden relative"
+        className="max-w-6xl mx-auto bg-slate-800 rounded-3xl shadow-[0_0_50px_rgba(14,165,233,0.3)] overflow-hidden relative"
       >
         {/* Back Button */}
         <button
           onClick={() => window.history.back()}
-          className="absolute top-4 left-4 z-50 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 shadow-md transition-all"
+          className="absolute top-4 left-4 z-50 px-4 py-2 bg-gradient-to-r from-red-500 to-red-700 text-white rounded-lg shadow-lg hover:scale-105 transition-all"
         >
           ← Back
         </button>
@@ -50,14 +50,14 @@ export default function ProductDetailPage() {
           thumbs={{ swiper: thumbsSwiper }}
           spaceBetween={10}
           slidesPerView={1}
-          className="bg-gray-100"
+          className="bg-slate-700"
         >
           {product.images.map((img, index) => (
             <SwiperSlide key={index}>
               <motion.img
                 src={img}
                 alt={`${product.name} image ${index + 1}`}
-                className="w-full h-80 md:h-96 object-cover rounded-lg cursor-zoom-in"
+                className="w-full h-80 md:h-[500px] object-cover rounded-lg cursor-zoom-in"
                 whileHover={{ scale: 1.05 }}
                 transition={{ duration: 0.3 }}
               />
@@ -80,7 +80,7 @@ export default function ProductDetailPage() {
                 <img
                   src={img}
                   alt={`thumb-${index}`}
-                  className="h-20 w-full object-cover rounded-lg border-2 border-gray-200 hover:border-blue-500 cursor-pointer transition-all"
+                  className="h-20 w-full object-cover rounded-lg border-2 border-slate-700 hover:border-cyan-400 cursor-pointer transition-all"
                 />
               </SwiperSlide>
             ))}
@@ -93,23 +93,15 @@ export default function ProductDetailPage() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-3xl md:text-4xl font-extrabold text-blue-900 mb-2"
+            className="text-3xl md:text-4xl font-extrabold text-cyan-400 mb-4 drop-shadow-lg"
           >
             {product.name}
           </motion.h1>
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="text-xl md:text-2xl font-bold text-green-700 mb-4"
-          >
-            {product.price}
-          </motion.p>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-gray-700 mb-6 text-sm md:text-base"
+            className="text-gray-300 mb-6 text-sm md:text-base"
           >
             {product.description}
           </motion.p>
@@ -122,10 +114,10 @@ export default function ProductDetailPage() {
               transition={{ duration: 0.8, delay: 0.5 }}
               className="mb-6"
             >
-              <h2 className="text-xl md:text-2xl font-semibold mb-2 text-blue-800">
+              <h2 className="text-xl md:text-2xl font-semibold mb-2 text-cyan-400">
                 Features:
               </h2>
-              <ul className="list-disc list-inside text-gray-600 space-y-1">
+              <ul className="list-disc list-inside text-gray-400 space-y-1">
                 {product.features.map((feature, i) => (
                   <li key={i}>{feature}</li>
                 ))}
@@ -141,11 +133,11 @@ export default function ProductDetailPage() {
               transition={{ duration: 0.8, delay: 0.6 }}
               className="overflow-x-auto"
             >
-              <h2 className="text-xl md:text-2xl font-semibold mb-2 text-blue-800">
+              <h2 className="text-xl md:text-2xl font-semibold mb-2 text-cyan-400">
                 Variants:
               </h2>
-              <table className="w-full border border-gray-300 rounded-lg text-sm md:text-base">
-                <thead className="bg-blue-100 text-blue-900">
+              <table className="w-full border border-slate-700 rounded-lg text-sm md:text-base text-gray-300">
+                <thead className="bg-slate-800 text-cyan-400">
                   <tr>
                     <th className="px-3 py-2 border">Discharge</th>
                     <th className="px-3 py-2 border">Model Code</th>
@@ -155,7 +147,7 @@ export default function ProductDetailPage() {
                 </thead>
                 <tbody>
                   {product.variants.map((v, i) => (
-                    <tr key={i} className="border-t hover:bg-blue-50 transition">
+                    <tr key={i} className="border-t hover:bg-slate-700 transition">
                       <td className="px-3 py-2 border">{v.discharge}</td>
                       <td className="px-3 py-2 border">{v.model_code}</td>
                       <td className="px-3 py-2 border">{v.weight}</td>
@@ -171,4 +163,3 @@ export default function ProductDetailPage() {
     </div>
   );
 }
-

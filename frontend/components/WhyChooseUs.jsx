@@ -6,70 +6,97 @@ import { motion } from "framer-motion";
 export default function WhyChooseUs() {
   const reasons = [
     {
-      icon: <FaWind size={40} />,
-      title: "High Air Flow",
-      desc: "Advanced design for maximum cooling efficiency and airflow.",
-      color: "from-blue-400 to-blue-600",
+      icon: <FaWind size={36} />,
+      title: "Advanced Airflow Engineering",
+      desc: "Experience high-velocity cooling powered by aerodynamically optimized fan design.",
+      color: "from-cyan-400 to-blue-500",
     },
     {
-      icon: <FaBolt size={40} />,
-      title: "Energy Efficient",
-      desc: "Our coolers deliver performance with minimal power consumption.",
-      color: "from-yellow-400 to-yellow-600",
+      icon: <FaBolt size={36} />,
+      title: "Next-Gen Energy Efficiency",
+      desc: "Delivers unmatched cooling performance with intelligent energy optimization.",
+      color: "from-yellow-400 to-amber-500",
     },
     {
-      icon: <FaShieldAlt size={40} />,
-      title: "Durable Design",
-      desc: "Built with high-quality materials for long-lasting performance.",
-      color: "from-gray-400 to-gray-600",
+      icon: <FaShieldAlt size={36} />,
+      title: "Industrial-Grade Durability",
+      desc: "Crafted with reinforced alloys and corrosion-resistant coating for longevity.",
+      color: "from-slate-400 to-slate-600",
     },
     {
-      icon: <FaLeaf size={40} />,
-      title: "Eco-Friendly",
-      desc: "Environmentally conscious cooling technology with zero compromise.",
-      color: "from-green-400 to-green-600",
+      icon: <FaLeaf size={36} />,
+      title: "Eco-Conscious Innovation",
+      desc: "Environmentally friendly technology that cools responsibly and sustainably.",
+      color: "from-emerald-400 to-teal-500",
     },
   ];
 
   return (
-    <section className="relative py-20 px-6 bg-gradient-to-r from-blue-50 via-white to-blue-50 overflow-hidden text-center">
-      {/* Decorative background circles */}
-      <div className="absolute top-0 left-0 w-72 h-72 bg-blue-200/20 rounded-full -translate-x-1/2 -translate-y-1/2 animate-pulseSlow"></div>
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-yellow-200/20 rounded-full translate-x-1/4 translate-y-1/4 animate-pulseSlow delay-2000"></div>
+    <section className="relative py-24 px-8 bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 text-white overflow-hidden">
+      {/* Animated background lights */}
+      <div className="absolute inset-0">
+        <div className="absolute top-20 left-0 w-96 h-96 bg-cyan-500/10 blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-blue-400/10 blur-3xl animate-pulse delay-700"></div>
+      </div>
 
+      {/* Heading */}
       <motion.h2
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8 }}
-        className="text-4xl sm:text-5xl font-extrabold text-blue-900 mb-14"
+        className="relative text-4xl sm:text-5xl md:text-6xl font-extrabold text-center mb-16 bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-blue-400 to-white"
       >
-        Why Choose Us
+        Why Choose WindWave
       </motion.h2>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 max-w-6xl mx-auto">
+      {/* Reason Cards */}
+      <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 max-w-7xl mx-auto">
         {reasons.map((reason, index) => (
           <motion.div
             key={index}
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: index * 0.2, duration: 0.6 }}
-            className="bg-white p-8 rounded-3xl shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all cursor-pointer"
+            transition={{ delay: index * 0.2, duration: 0.7 }}
+            whileHover={{ scale: 1.05 }}
+            className="relative group p-8 rounded-3xl backdrop-blur-lg bg-white/5 border border-white/10 shadow-[0_0_25px_rgba(0,0,0,0.4)] hover:shadow-[0_0_50px_rgba(14,165,233,0.3)] transition-all duration-300"
           >
-            <div
-              className={`w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-r ${reason.color} flex items-center justify-center text-white text-2xl shadow-md`}
-            >
-              {reason.icon}
+            {/* Glow effect */}
+           {/* <div
+  className={`absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-80 transition-opacity duration-500 bg-gradient-to-br ${reason.color} blur-xl`}
+></div> */}
+
+
+            <div className="relative z-10 flex flex-col items-center text-center space-y-4">
+              <div
+                className={`w-20 h-20 flex items-center justify-center rounded-full bg-gradient-to-r ${reason.color} text-white shadow-lg`}
+              >
+                {reason.icon}
+              </div>
+              <h3 className="text-xl font-semibold text-cyan-200 group-hover:text-white transition-colors">
+                {reason.title}
+              </h3>
+              <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
+                {reason.desc}
+              </p>
             </div>
-            <h3 className="text-xl font-semibold text-blue-800 mb-3">
-              {reason.title}
-            </h3>
-            <p className="text-gray-600 text-sm sm:text-base">{reason.desc}</p>
           </motion.div>
         ))}
       </div>
+
+      {/* Tagline */}
+      <motion.p
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: 0.5, duration: 0.8 }}
+        className="relative mt-16 text-center text-slate-400 uppercase tracking-wider text-sm"
+      >
+        Power. Precision. Performance. The WindWave Standard.
+      </motion.p>
     </section>
   );
 }
+
 

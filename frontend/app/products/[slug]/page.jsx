@@ -57,7 +57,7 @@ export default function ProductDetailPage() {
               <motion.img
                 src={img}
                 alt={`${product.name} image ${index + 1}`}
-                className="w-full h-80 md:h-[500px] object-cover rounded-lg cursor-zoom-in"
+                className="w-full h-80 md:h-[500px] object-contain rounded-lg cursor-zoom-in"
                 whileHover={{ scale: 1.05 }}
                 transition={{ duration: 0.3 }}
               />
